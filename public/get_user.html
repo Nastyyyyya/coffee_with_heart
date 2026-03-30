@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Кава з серцем</title>
+    <!--адаптація до телефона-->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <!--бібліотека bootstrap-->
+    <link href="css/bootstrap.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <!--бібліотека jquery-->
+    <link href="css/jquery.css" rel="stylesheet" />
+    <!--стилі для каруселі-->
+    <link rel="stylesheet" href="owlcarousel/owl.carousel.css" />
+    <link rel="stylesheet" href="owlcarousel/owl.theme.default.css" />
+    <!--підключення іконки-->
+    <link href="image/icon.svg" rel="icon" />
+    <!--підключення шрифта-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/script.js"></script>
+
+    <style>
+      #userList {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      #userList li {
+        background-color: #f5f0e6;
+        border: 1px solid #dcd2bc;
+        border-radius: 4px;
+        width: 500px;
+        height: 150px;
+        padding: 10px 15px;
+        margin-bottom: 8px;
+        font-family: Arial, sans-serif;
+        color: #5a4e3c;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+
+      .container {
+        max-width: 1940px;
+        padding: 0 32px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <br />
+      <h2>Пошук користувача</h2>
+      <form id="getUserForm">
+        <input type="email" id="email" placeholder="Введіть email" required />
+        <button type="submit">Знайти</button>
+      </form>
+      <br />
+      <h2>Видалити користувача за email</h2>
+      <form id="deleteUserForm">
+        <input
+          type="email"
+          id="deleteEmail"
+          placeholder="Введіть email"
+          required
+        />
+        <button type="submit">Видалити користувача</button>
+      </form>
+      <div id="deleteResult"></div>
+      <br />
+      <div id="delete"></div>
+      <h1>База користувачів</h1>
+      <ul id="userList"></ul>
+
+      <div id="result"></div>
+    </div>
+    <script>
+      async function fetchClients() {
+        try {
+          const response = await fetch("/api/users/client");
+          if (!response.ok) {
+            const errorData = await response.json();
+            document.getElementById(
+              "userList"
+            ).innerHTML = `<li>${errorData.message}</li>`;
+            return;
+          }
+          const users = await response.json();
+
+          const userList = document.getElementById("userList");
+          userList.innerHTML = "";
+
+          users.forEach((user) => {
+            const li = document.createElement("li");
+            li.textContent = `Ім'я: ${user.name}, Email: ${user.email}`;
+            userList.appendChild(li);
+          });
+        } catch (error) {
+          document.getElementById(
+            "userList"
+          ).innerHTML = `<li>Помилка при завантаженні користувачів</li>`;
+          console.error("Помилка:", error);
+        }
+      }
+
+      fetchClients();
+    </script>
+    <script>
+      document
+        .getElementById("getUserForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const email = document.getElementById("email").value;
+          const resultDiv = document.getElementById("result");
+
+          try {
+            const res = await fetch(
+              `/api/users/email/${encodeURIComponent(email)}`
+            );
+
+            if (res.ok) {
+              const user = await res.json();
+              resultDiv.innerHTML = `
+              <p><strong>Ім'я:</strong> ${user.name}</p>
+              <p><strong>Email:</strong> ${user.email}</p>
+              <p><strong>Телефон:</strong> ${user.phone}</p>
+              <p><strong>Адреса:</strong> ${user.address}</p>
+              <p><strong>Роль:</strong> ${user.role}</p>
+            `;
+            } else if (res.status === 404) {
+              resultDiv.innerHTML = `<p style="color:red;">Користувача з таким email не знайдено.</p>`;
+            } else {
+              const err = await res.json();
+              resultDiv.innerHTML = `<p style="color:red;">${
+                err.message || "Сталася помилка"
+              }</p>`;
+            }
+          } catch (error) {
+            console.error("Помилка при запиті:", error);
+            resultDiv.innerHTML = `<p style="color:red;">Сталася помилка під час запиту до сервера.</p>`;
+          }
+        });
+    </script>
+    <script>
+      document
+        .getElementById("deleteUserForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const email = document.getElementById("deleteEmail").value.trim();
+          const resultDiv = document.getElementById("deleteResult");
+          try {
+            const res = await fetch(
+              `/api/users/delete/email/${encodeURIComponent(email)}`,
+              {
+                method: "DELETE",
+              }
+            );
+
+            const data = await res.json();
+
+            if (res.ok) {
+              resultDiv.innerHTML = `
+            <p style="color:green;">${data.message}</p>
+          `;
+            } else {
+              resultDiv.innerHTML = `
+            <p style="color:red;">${data.message || "Помилка при видаленні"}</p>
+          `;
+            }
+          } catch (err) {
+            console.error("Помилка:", err);
+            resultDiv.innerHTML = `<p style="color:red;">Сталася помилка на клієнті</p>`;
+          }
+        });
+    </script>
+  </body>
+</html>

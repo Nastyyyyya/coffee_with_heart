@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Кава з серцем</title>
+    <!--адаптація до телефона-->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <!--бібліотека bootstrap-->
+    <link href="css/bootstrap.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <!--стилі для каруселі-->
+    <link rel="stylesheet" href="owlcarousel/owl.carousel.css" />
+    <link rel="stylesheet" href="owlcarousel/owl.theme.default.css" />
+    <!--підключення іконки-->
+    <link href="image/icon.svg" rel="icon" />
+    <!--підключення шрифта-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/script.js"></script>
+  </head>
+  <div class="container">
+    <header class="page-header">
+      <div class="container-header container">
+        <nav class="nav">
+          <a class="logo" href="./index.html">
+            <div class="logo-content">
+              <img
+                src="image/icon.svg"
+                style="width: 60px; height: 60px; filter: sepia(100%)"
+                alt="Фото кави"
+              />
+              <p>Кава з серцем</p>
+            </div>
+          </a>
+        </nav>
+        <ul class="list">
+          <li class="list-item"><a href="./index.html">Меню</a></li>
+          <li class="list-item">
+            <a href="./login.html" class="adress-data">Увійти</a>
+          </li>
+          <li class="list-item">
+            <a href="tel:+110001111111" class="adress-data">Зареєструватися</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+  </div>
+  <body>
+    <div class="register-container">
+      <form action="/signup" method="post" class="register-form">
+        <h2>Реєстрація</h2>
+        <input type="text" name="name" placeholder="Ім'я" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Пароль" required />
+        <input type="text" name="phone" placeholder="Телефон" />
+        <input type="text" name="address" placeholder="Адреса" />
+        <button type="submit">Зареєструватися</button>
+      </form>
+    </div>
+
+    <div class="footer-line"></div>
+    <br />
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-info">
+            <h3>Контактна інформація</h3>
+            <p>Адреса: Львів, вул. Степана Бандери 12</p>
+            <p>Телефон: +0687543523</p>
+            <p>Email: anastasiia.paslavska.pp.2022@gmail.com</p>
+          </div>
+          <div class="footer-links">
+            <h3>Корисні посилання</h3>
+            <ul>
+              <li><a href="process.html">Про нас</a></li>
+              <li><a href="menu.html">Меню</a></li>
+              <li><a href="contact.html">Контакти</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <h3>Ми в соціальних мережах</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://www.facebook.com/profile.php?id=100023316486506&locale=uk_UA"
+                  >Facebook</a
+                >
+              </li>
+              <li>
+                <a href="https://www.instagram.com/anastasia.paslavska/"
+                  >Instagram</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2023 Кава з серцем. Усі права захищені.</p>
+        </div>
+      </div>
+    </footer>
+    <div id="result"></div>
+
+    <script>
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const form = e.target;
+          const data = Object.fromEntries(new FormData(form).entries());
+          console.log("Дані для відправки:", data);
+
+          try {
+            const res = await fetch("/api/users/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+
+            const result = await res.json();
+            console.log("Відповідь сервера:", result);
+
+            if (res.status === 201) {
+              document.getElementById("result").innerHTML = `
+        <p>${result.message}</p>
+        <p>Ідентифікатор користувача: ${result.user_id}</p>
+        <p>Ім'я: ${result.name}</p>
+        <p>Email: ${result.email}</p>
+        <p>Роль: ${result.role}</p>
+      `;
+            } else {
+              document.getElementById(
+                "result"
+              ).innerText = `Помилка: ${result.message}`;
+            }
+          } catch (error) {
+            console.error("Помилка fetch:", error);
+            document.getElementById("result").innerText =
+              "Помилка мережі або сервера.";
+          }
+        });
+    </script>
+  </body>
+</html>

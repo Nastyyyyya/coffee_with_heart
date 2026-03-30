@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Кава з серцем</title>
+    <!--адаптація до телефона-->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <!--бібліотека bootstrap-->
+    <link href="css/bootstrap.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <!--бібліотека jquery-->
+    <link href="css/jquery.css" rel="stylesheet" />
+    <!--стилі для каруселі-->
+    <link rel="stylesheet" href="owlcarousel/owl.carousel.css" />
+    <link rel="stylesheet" href="owlcarousel/owl.theme.default.css" />
+    <!--підключення іконки-->
+    <link href="image/icon.svg" rel="icon" />
+    <!--підключення шрифта-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/script.js"></script>
+    <style>
+      .hero-title {
+        font-weight: 600;
+        font-size: 48px;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: #fbfbfb;
+        /* margin-bottom: 20px; */
+      }
+
+      .hero-text {
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1.29;
+        color: #fbfbfb;
+      }
+
+      .text-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 48px;
+        padding-bottom: 40px;
+      }
+
+      .img-wrapper {
+        background-image: url(./image/background.jpg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        width: 100%;
+        height: 370px;
+      }
+
+      @media screen and (min-device-pixel-ratio: 2),
+        (min-resolution: 192dpi),
+        (min-resolution: 2dppx) {
+        .img-wrapper {
+          background-image: url(./image/background.jpg);
+        }
+      }
+
+      @media screen and (min-width: 768px) {
+        .hero-title {
+          font-size: 76px;
+        }
+
+        .hero-text {
+          font-size: 20px;
+          width: 603px;
+        }
+
+        .text-wrapper {
+          gap: 25px;
+          padding-top: 122px;
+          padding-bottom: 50px;
+        }
+
+        .img-wrapper {
+          background-image: url(./image/background.jpg);
+          width: 100%;
+          height: 539px;
+        }
+
+        @media screen and (min-device-pixel-ratio: 2),
+          (min-resolution: 192dpi),
+          (min-resolution: 2dppx) {
+          .img-wrapper {
+            background-image: url(./image/background.jpg);
+          }
+        }
+      }
+
+      @media screen and (min-width: 1280px) {
+        .hero-section {
+          display: flex;
+        }
+
+        #hero-container {
+          padding-right: 28px;
+          width: 630px;
+        }
+
+        .hero-title {
+          width: 502px;
+        }
+
+        .hero-text {
+          width: 472px;
+          margin-bottom: 40px;
+        }
+
+        .text-wrapper {
+          gap: 128px;
+          padding-top: 238px;
+          padding-bottom: 0;
+        }
+
+        .img-wrapper {
+          background-image: url(./image/background.jpg);
+          max-width: 50%;
+          height: 800px;
+        }
+
+        @media screen and (min-device-pixel-ratio: 2),
+          (min-resolution: 192dpi),
+          (min-resolution: 2dppx) {
+          .img-wrapper {
+            background-image: url(./image/background.jpg);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--анімація-->
+    <div class="ml12">Кава&nbsp;з&nbsp;серцем</div>
+    <div id="site-info">
+      <!--основна частина коду-->
+      <main>
+        <div class="container">
+          <div class="row">
+            <!--навігація-->
+            <header class="page-header">
+              <div class="container-header container">
+                <nav class="nav">
+                  <a class="logo" href="./index.html">
+                    <div class="logo-content">
+                      <img
+                        src="image/icon.svg"
+                        style="width: 60px; height: 60px; filter: sepia(100%)"
+                        alt="Фото кави"
+                      />
+                      <p>Кава з серцем</p>
+                    </div>
+                  </a>
+                </nav>
+                <ul class="list">
+                  <li class="list-item"><a href="./get_menu.html">Меню</a></li>
+                  <li class="list-item">
+                    <a href="./login.html" class="adress-data">Увійти</a>
+                  </li>
+                  <li class="list-item">
+                    <a href="./register.html" class="adress-data"
+                      >Зареєструватися</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </header>
+            <section class="hero-section">
+              <div class="container" id="hero-container">
+                <div class="hero-wrapper">
+                  <div class="text-wrapper">
+                    <h1 class="hero-title">
+                      ласкаво просимо до нашої кав'ярні
+                    </h1>
+                    <p class="hero-text">
+                      Coffee with Heart – місце, де кожна краплинка кави
+                      наповнена теплом серця та відданістю справі. У нас завжди
+                      відкриті двері для всіх поціновувачів смачної кави та
+                      приємного проведення часу.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="img-wrapper"></div>
+            </section>
+          </div>
+        </div>
+        <br /><br />
+        <div class="footer-line"></div>
+        <br /><br />
+        <div class="main-content">
+          <!--блоки з інформацією-->
+          <h2>КАВА</h2>
+          <div class="coffee-container">
+            <a class="coffee-item" href="menu.html">
+              <img src="image/menuu.jpg" alt="Coffee 1" />
+              <div class="footer-line"></div>
+              <p style="font-size: 24px">Меню</p>
+            </a>
+            <a class="coffee-item" href="process.html">
+              <img src="image/coffee.jpg" alt="Coffee 2" />
+              <div class="footer-line"></div>
+              <p style="font-size: 24px">Процес заварювання кави</p>
+            </a>
+            <a class="coffee-item" href="discount.html">
+              <img src="image/hp.jpg" alt="Coffee 3" />
+              <div class="footer-line"></div>
+              <p style="font-size: 24px">Знижки на день народження</p>
+            </a>
+          </div>
+        </div>
+        <br /><br />
+        <div class="footer-line"></div>
+        <br /><br />
+        <!--блок з інформацією-->
+        <div class="background-image">
+          <div class="overlay">
+            <h1>Чому ви маєте обрати саме нас?</h1>
+            <p>
+              Ми прагнемо створити особливий простір, де кожен гість почуває
+              себе комфортно та відчуває теплу атмосферу, яка переповнена
+              ароматами свіжої кави та радісних посмішок. Ми хочемо, щоб кожен
+              момент, проведений тут, був наповнений теплом, затишком та надихав
+              на нові враження. Кожна зустріч у нашому закладі – це особливий
+              момент, який заповнений затишком та надихає на нові враження.
+            </p>
+          </div>
+        </div>
+        <br /><br /><br />
+        <div class="footer-line"></div>
+        <br /><br /><br />
+        <h2 style="text-align: center">Наша кав'ярня</h2>
+        <!--карусель-->
+        <div class="owl-carousel owl-theme container">
+          <div class="item"><img src="image/1.jpg" /></div>
+          <div class="item"><img src="image/2.jpg" /></div>
+          <div class="item"><img src="image/3.jpg" /></div>
+          <div class="item"><img src="image/4.jpg" /></div>
+          <div class="item"><img src="image/5.jpg" /></div>
+          <div class="item"><img src="image/6.jpg" /></div>
+          <div class="item"><img src="image/7.jpg" /></div>
+          <div class="item"><img src="image/8.jpg" /></div>
+          <div class="item"><img src="image/9.jpg" /></div>
+          <div class="item"><img src="image/10.jpg" /></div>
+          <div class="item"><img src="image/11.jpg" /></div>
+          <div class="item"><img src="image/12.jpg" /></div>
+        </div>
+        <br /><br /><br />
+        <div class="footer-line"></div>
+        <br /><br />
+      </main>
+      <!--футер-->
+      <footer>
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-info">
+              <h3>Контактна інформація</h3>
+              <p>Адреса: Львів, вул. Степана Бандери 12</p>
+              <p>Телефон: +0687543523</p>
+              <p>Email: anastasiia.paslavska.pp.2022@gmail.com</p>
+            </div>
+            <div class="footer-links">
+              <h3>Корисні посилання</h3>
+              <ul>
+                <li><a href="process.html">Про нас</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+              </ul>
+            </div>
+            <div class="footer-social">
+              <h3>Ми в соціальних мережах</h3>
+              <ul>
+                <li>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=100023316486506&locale=uk_UA"
+                    >Facebook</a
+                  >
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/anastasia.paslavska/"
+                    >Instagram</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="container">
+            <p>&copy; 2023 Кава з серцем. Усі права захищені.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!--скрипт для анімації-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+    <!--всі скрипти для сайту-->
+    <script src="js/script.js"></script>
+    <!--скрипт jquery-->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!--bootstrap-->
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <!--скрипт каруселі-->
+    <script src="magnific-popup/jquery.magnific-popup.js"></script>
+    <script src="owlcarousel/owl.carousel.js"></script>
+    <script>
+      $(document).ready(function () {
+        $(".owl-carousel").owlCarousel({
+          loop: true,
+          autoplay: true,
+          autoplayTimeout: 2000,
+          autoplayHoverPause: true,
+          margin: 0,
+          nav: false,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 3,
+            },
+            1000: {
+              items: 4,
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

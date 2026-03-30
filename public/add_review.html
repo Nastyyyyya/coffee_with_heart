@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Створення замовлення</title>
+    <style>
+      /* Для того щоб задавати кожному елементу власний клас, відмовляємось від загальних селекторів */
+
+      .page-body {
+        background-color: #000; /* темно-коричневий фон */
+        color: #f5f5dc; /* бежевий текст */
+      }
+
+      .container1 {
+        background-color: #2e2b2b;
+        border-radius: 5px;
+        padding: 40px;
+        margin: 0 auto;
+        margin-top: 50px;
+        max-width: 500px;
+      }
+
+      .heading {
+        text-align: center;
+        color: #f5f5dc; /* бежевий */
+        margin-bottom: 24px;
+      }
+
+      .order-form {
+        background-color: #3e342f; /* глибокий коричневий */
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 400px;
+        margin-top: 20px;
+      }
+
+      .email-input,
+      .quantity-input {
+        width: 100%;
+        padding: 12px;
+        margin: 12px 0;
+        background-color: #f5f5dc; /* бежевий */
+        border: 1px solid #8b6f47; /* світло-коричневий */
+        border-radius: 8px;
+        font-size: 16px;
+        color: #2e2b2b;
+        transition: border-color 0.3s, background-color 0.3s;
+      }
+
+      .email-input:focus,
+      .quantity-input:focus {
+        border-color: #cba96d; /* теплий акцент */
+        background-color: #fffaf0;
+        outline: none;
+      }
+
+      .order-button {
+        background-color: #8b6f47; /* світло-коричневий */
+        color: #f5f5dc; /* бежевий */
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      .order-button:hover {
+        background-color: #a87c4f; /* трохи яскравіший коричневий */
+      }
+
+      .cart-list {
+        list-style-type: none;
+        padding: 0;
+        margin: 16px 0;
+      }
+
+      .cart-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #5e5149; /* темно-коричнева лінія */
+        color: #f5f5dc; /* бежевий */
+      }
+
+      .total-price {
+        margin-top: 16px;
+        font-weight: bold;
+        font-size: 18px;
+        color: #f5f5dc;
+      }
+
+      .filter-section {
+        background-color: #1a1a1a;
+        padding: 25px;
+        border-radius: 12px;
+        max-width: 500px;
+        width: 100%;
+        margin: 0 auto 40px auto;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .filter-section h2 {
+        color: #dfd4c4;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.6rem;
+      }
+
+      .filter-form {
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+      }
+
+      .filter-form input[type="text"] {
+        padding: 10px 14px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: none;
+        background-color: #dfd4c4;
+        color: #2e2e2e;
+      }
+
+      .filter-form button {
+        padding: 10px;
+        background-color: #5c4033;
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .filter-form button:hover {
+        background-color: #4a3227;
+      }
+
+      .filter-results {
+        margin-top: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .filter-card {
+        background-color: #dfd4c4;
+        color: #2e2e2e;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .filter-card h3 {
+        margin: 0 0 10px 0;
+      }
+
+      .filter-card p {
+        margin: 0;
+      }
+
+      #filterForm {
+        max-width: 500px;
+        margin: 0 auto 30px auto;
+        background-color: #1a1a1a;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      #excludeInput {
+        padding: 10px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        background-color: #2b2b2b;
+        color: #fff;
+      }
+
+      #message {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        color: #ffcccb;
+      }
+
+      #menuItemsContainer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .menu-item {
+        background-color: #1a1a1a;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .menu-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin: 10px 0;
+      }
+
+      .not-available {
+        color: #ff5e5e;
+        font-weight: bold;
+      }
+
+      @media (min-width: 600px) {
+        .menu-item {
+          width: calc((80% / 3));
+        }
+      }
+
+      body {
+        background-color: #000;
+        color: #2e2e2e;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 20px;
+        text-decoration: none;
+        list-style: none;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #dfd4c4;
+      }
+
+      .category-list {
+        display: flex;
+        text-align: center;
+        margin: 0 auto;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .category-item {
+        padding: 15px 20px;
+        background-color: #dfd4c4;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: background-color 0.3s;
+        position: relative;
+      }
+      .category-item:hover {
+        background-color: #cbbca7;
+      }
+
+      .menu-container {
+        margin-top: 10px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .menu-img {
+        width: 100%;
+        height: auto;
+        max-height: 300px; /* можна змінити по бажанню */
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+
+      .menu-item {
+        background-color: #f5f0e6;
+        border: 1px solid #ccc;
+        padding: 15px;
+        border-radius: 10px;
+        width: 80%;
+      }
+
+      .menu-item:hover {
+        scale: 1.01;
+      }
+      .nav {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-right: 112px;
+        color: #dfd4c4;
+      }
+
+      @media (min-width: 600px) {
+        .menu-item {
+          width: calc((80% / 3)); /* 3 елементи в ряд з урахуванням gap */
+        }
+      }
+
+      .container {
+        max-width: 1440px;
+        padding: 0 32px;
+        margin: 0 auto;
+      }
+
+      .container-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      @media screen and (min-width: 1158px) {
+        .container-header {
+          justify-content: space-between;
+        }
+      }
+      .logo {
+        text-transform: uppercase;
+        font-family: "Raleway", sans-serif;
+        font-size: 30px;
+        line-height: 1.17;
+        letter-spacing: 0.03em;
+        font-weight: 500;
+        margin-right: 76px;
+        list-style: none;
+      }
+
+      .logo-content {
+        display: flex;
+        align-items: center;
+        gap: 10px; /* відстань між іконкою та текстом */
+        text-decoration: none;
+      }
+
+      .logo-content p {
+        margin: 0;
+      }
+
+      .list {
+        display: flex;
+        gap: 12px;
+      }
+
+      .list-item {
+        font-size: 20px;
+        text-decoration: none;
+        list-style: none;
+      }
+
+      .nav p {
+        color: beige;
+      }
+
+      a {
+        color: currentColor;
+        color: beige;
+        text-decoration: none;
+      }
+
+      /* стилі для футера */
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        color: beige;
+      }
+
+      .footer-info,
+      .footer-links,
+      .footer-social {
+        flex: 1;
+        padding: 0 20px;
+      }
+
+      .footer-info h3,
+      .footer-links h3,
+      .footer-social h3 {
+        margin-bottom: 15px;
+      }
+
+      .footer-links ul,
+      .footer-social ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links ul li,
+      .footer-social ul li {
+        margin-bottom: 8px;
+      }
+
+      .footer-links ul li a,
+      .footer-social ul li a {
+        color: #fff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links ul li a:hover,
+      .footer-social ul li a:hover {
+        color: #d2b48c;
+      }
+
+      .footer-bottom {
+        background-color: #222;
+        padding: 10px 0;
+        text-align: center;
+      }
+
+      .footer-bottom p {
+        margin: 0;
+      }
+      /*лінія яка відділяє сторінки*/
+      .footer-line {
+        width: 80%;
+        height: 2px;
+        background-color: beige;
+        left: 0;
+      }
+      h4 {
+        text-align: center;
+      }
+
+      .add-to-cart-btn {
+        display: none;
+        margin: 0 auto;
+        padding: 8px 15px;
+        border: none;
+        background-color: #a18b6b;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .menu-item:hover .add-to-cart-btn {
+        display: block;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #000;
+        margin: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h2 {
+        color: #dfd4c4;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.6rem;
+      }
+
+      form {
+        background-color: #dfd4c4;
+        padding: 25px 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      input[type="email"],
+      textarea,
+      input[type="number"] {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        resize: vertical;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+      }
+
+      input[type="email"]:focus,
+      textarea:focus,
+      input[type="number"]:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      label {
+        font-weight: 600;
+        color: #555;
+      }
+
+      button {
+        padding: 10px;
+        background-color: #5c4033;
+        color: #fff;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      #responseMessage {
+        margin-top: 25px;
+        max-width: 320px;
+        text-align: center;
+        font-size: 16px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body class="page-body">
+    <header class="page-header">
+      <div class="container-header container">
+        <nav class="nav">
+          <a class="logo" href="./index.html">
+            <div class="logo-content">
+              <img
+                src="image/icon.svg"
+                style="width: 60px; height: 60px; filter: sepia(100%)"
+                alt="Фото кави"
+              />
+              <p>Кава з серцем</p>
+            </div>
+          </a>
+        </nav>
+        <ul class="list">
+          <li class="list-item"><a href="./get_category.html">Меню</a></li>
+          <li class="list-item">
+            <a href="./index.html">Ocoбистий кабінет</a>
+          </li>
+          <li class="list-item"><a href="./order.html">Кошик</a></li>
+        </ul>
+      </div>
+    </header>
+    <h2>Залиште відгук</h2>
+    <form id="feedbackForm">
+      <textarea
+        id="comment"
+        placeholder="Ваш відгук"
+        required
+        rows="4"
+      ></textarea>
+      <label for="rating">Оцінка:</label>
+      <input type="number" id="rating" min="1" max="5" required />
+      <button type="submit">Надіслати відгук</button>
+    </form>
+
+    <p id="responseMessage"></p>
+
+    <script>
+      document
+        .getElementById("feedbackForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const userEmail = sessionStorage.getItem("username");
+          if (!userEmail) {
+            document.getElementById("responseMessage").textContent =
+              "Помилка: email користувача не знайдено в сесії.";
+            return;
+          }
+
+          const comment = document.getElementById("comment").value;
+          const rating = document.getElementById("rating").value;
+
+          try {
+            const response = await fetch(
+              "http://localhost:5000/api/feedback/add",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ userEmail, comment, rating }),
+              }
+            );
+
+            const result = await response.json();
+
+            if (response.ok) {
+              document.getElementById("responseMessage").innerHTML = `
+                <h3>Дякуємо за відгук!</h3>
+              `;
+            } else {
+              document.getElementById("responseMessage").textContent =
+                result.message;
+            }
+          } catch (err) {
+            document.getElementById("responseMessage").textContent =
+              "Помилка при відправці запиту";
+            console.error(err);
+          }
+        });
+    </script>
+  </body>
+</html>

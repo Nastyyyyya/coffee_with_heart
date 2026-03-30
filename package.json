@@ -1,0 +1,36 @@
+{
+  "name": "coffee_with_heart",
+  "version": "1.0.0",
+  "description": "Task for information system",
+  "keywords": [
+    "node",
+    "api",
+    "server"
+  ],
+  "homepage": "https://github.com/Nastyyyyya/coffee_with_heart#readme",
+  "bugs": {
+    "url": "https://github.com/Nastyyyyya/coffee_with_heart/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nastyyyyya/coffee_with_heart.git"
+  },
+  "license": "ISC",
+  "author": "Anastasia Paslavska <a.paslavska2206@gmail.com>",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "hbs": "^4.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.13.2",
+    "mongoosh": "^0.0.7",
+    "nodemon": "^3.1.10"
+  }
+}

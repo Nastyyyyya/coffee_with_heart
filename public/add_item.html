@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Додати товар</title>
+  </head>
+  <body>
+    <h2>Додати новий товар</h2>
+
+    <form id="addItemForm">
+      <input type="text" id="name" placeholder="Назва" required /><br />
+      <input type="number" id="price" placeholder="Ціна" required /><br />
+      <input type="text" id="category" placeholder="Категорія" required /><br />
+      <input type="text" id="description" placeholder="Опис" /><br />
+      <input type="text" id="image" placeholder="Зображення (URL)" /><br />
+      <button type="submit">Додати</button>
+    </form>
+
+    <div id="response" style="margin-top: 20px; font-weight: bold"></div>
+
+    <script>
+      document
+        .getElementById("addItemForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const data = {
+            name: document.getElementById("name").value,
+            price: Number(document.getElementById("price").value),
+            category: document.getElementById("category").value,
+            description: document.getElementById("description").value,
+            image: document.getElementById("image").value,
+          };
+
+          const responseBlock = document.getElementById("response");
+
+          try {
+            const res = await fetch("/api/menu_items/add", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            });
+
+            const result = await res.json();
+
+            if (res.ok) {
+              responseBlock.innerHTML = `
+                <p>Товар додано!</p>
+                <p><strong>ID:</strong> ${result.product_id}</p>
+                <p><strong>Назва:</strong> ${result.name}</p>
+              `;
+            } else {
+              responseBlock.innerHTML = `<p style="color:red;">Помилка: ${result.message}</p>`;
+            }
+          } catch (err) {
+            responseBlock.innerHTML = `<p style="color:red;">Сталася помилка при з'єднанні з сервером</p>`;
+          }
+        });
+    </script>
+  </body>
+</html>

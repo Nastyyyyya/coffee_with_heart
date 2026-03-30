@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Вхід</title>
+  </head>
+  <body>
+    <h2>Вхід</h2>
+    <form action="/login" method="post">
+      <input type="email" name="email" placeholder="Email" required /><br />
+      <input
+        type="password"
+        name="password"
+        placeholder="Пароль"
+        required
+      /><br />
+      <button type="submit">Увійти</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault(); // Запобігає стандартному відправленню форми
+
+          const form = e.target;
+          const data = Object.fromEntries(new FormData(form).entries()); // Перетворення даних форми в об'єкт
+
+          try {
+            const res = await fetch("/api/users/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data), // Відправка даних у форматі JSON
+            });
+
+            const result = await res.json(); // Отримуємо відповідь від сервера
+
+            // Виведення результату в UI
+            if (res.ok) {
+              document.getElementById("result").innerHTML = `
+              <p>${result.message}</p>
+              <p>Ідентифікатор користувача: ${result.user_id}</p>
+              <p>Роль: ${result.role}</p>
+              <p>Токен: ${result.token}</p>
+            `;
+            } else {
+              document.getElementById(
+                "result"
+              ).innerText = `Помилка: ${result.message}`;
+            }
+          } catch (error) {
+            console.error("Error during login:", error);
+            document.getElementById("result").innerText =
+              "Сталася помилка під час входу.";
+          }
+        });
+    </script>
+  </body>
+</html>

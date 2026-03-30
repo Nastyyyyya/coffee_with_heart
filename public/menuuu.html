@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Меню кав'ярні</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+      .category-btn {
+        margin: 5px;
+        padding: 10px;
+        cursor: pointer;
+      }
+      .menu-item {
+        margin: 10px 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+      }
+
+      .navigation ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        color: beige;
+      }
+
+      .navigation ul li {
+        display: inline;
+        margin-right: 20px;
+        padding-left: 50px;
+        color: beige;
+        transition: transform 0.3s ease, text-decoration 0.3s ease,
+          font-size 0.3s ease;
+        font-family: "Roboto", sans-serif;
+      }
+
+      .navigation ul li:hover {
+        transform: scale(1.05);
+        text-decoration: underline;
+        font-size: 100%;
+        font-family: "Roboto", sans-serif;
+        color: beige;
+      }
+
+      .navigation h2 {
+        margin: 0;
+        padding: 100px;
+        font-size: 40px;
+        color: beige;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Категорії</h1>
+    <div id="categories"></div>
+
+    <h2>Меню</h2>
+    <div id="menu-items"></div>
+
+    <script>
+      async function fetchCategories() {
+        try {
+          const res = await fetch("/api/categories");
+          const categories = await res.json();
+          const container = document.getElementById("categories");
+          categories.forEach((cat) => {
+            const btn = document.createElement("button");
+            btn.textContent = cat.name; // або cat.title
+            btn.className = "category-btn";
+            btn.onclick = () => fetchMenuItems(cat.name);
+            container.appendChild(btn);
+          });
+        } catch (err) {
+          console.error("Помилка завантаження категорій:", err);
+        }
+      }
+
+      async function fetchMenuItems(categoryName) {
+        try {
+          const res = await fetch("/api/menu_items");
+          const items = await res.json();
+          const filtered = items.filter(
+            (item) => item.category === categoryName
+          );
+          const container = document.getElementById("menu-items");
+          container.innerHTML = "";
+          filtered.forEach((item) => {
+            const div = document.createElement("div");
+            div.className = "menu-item";
+            div.innerHTML = `<strong>${item.name}</strong><br>Ціна: ${item.price} грн`;
+            container.appendChild(div);
+          });
+        } catch (err) {
+          console.error("Помилка завантаження меню:", err);
+        }
+      }
+
+      fetchCategories();
+    </script>
+  </body>
+</html>

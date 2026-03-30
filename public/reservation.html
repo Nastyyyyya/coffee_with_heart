@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Бронювання столика</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #000000, #3e2c24, #dfd4c4);
+        background-size: 300% 300%;
+        animation: bgShift 15s ease infinite;
+        color: #2e2e2e;
+      }
+
+      .body {
+        margin: 0;
+        margin-top: -200px;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #2e2e2e;
+      }
+
+      @keyframes bgShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      h2 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+        color: #5c4033;
+        text-align: center;
+      }
+
+      form {
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        backdrop-filter: blur(8px);
+      }
+
+      input {
+        padding: 12px 15px;
+        border: 1px solid #b5a191;
+        border-radius: 10px;
+        font-size: 1rem;
+        outline: none;
+        transition: border 0.3s, box-shadow 0.3s;
+      }
+
+      input:focus {
+        border-color: #5c4033;
+        box-shadow: 0 0 8px #5c4033;
+      }
+
+      button {
+        background-color: #5c4033;
+        color: #fff;
+        padding: 12px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+
+      button:hover {
+        background-color: #4a3226;
+        transform: scale(1.03);
+      }
+
+      #reservationResult {
+        margin-top: 15px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .container {
+        max-width: 1440px;
+        padding: 0 32px;
+        margin: 0 auto;
+      }
+
+      .container-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      @media screen and (min-width: 1158px) {
+        .container-header {
+          justify-content: space-between;
+          align-items: baseline;
+        }
+      }
+      .logo {
+        text-transform: uppercase;
+        font-family: "Raleway", sans-serif;
+        font-size: 30px;
+        line-height: 1.17;
+        letter-spacing: 0.03em;
+        font-weight: 500;
+        margin-right: 76px;
+        list-style: none;
+      }
+
+      .logo-content {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .logo-content p {
+        margin: 0;
+      }
+
+      .list {
+        display: flex;
+        gap: 12px;
+      }
+
+      .list-item {
+        font-size: 20px;
+        text-decoration: none;
+        list-style: none;
+      }
+      .nav {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-right: 112px;
+        color: #dfd4c4;
+      }
+      .nav p {
+        color: beige;
+      }
+
+      a {
+        color: currentColor;
+        color: beige;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="container-header container">
+        <nav class="nav">
+          <a class="logo" href="./index.html">
+            <div class="logo-content">
+              <img
+                src="image/icon.svg"
+                style="width: 60px; height: 60px; filter: sepia(100%)"
+                alt="Фото кави"
+              />
+              <p>Кава з серцем</p>
+            </div>
+          </a>
+        </nav>
+        <ul class="list">
+          <li class="list-item"><a href="./index.html">Меню</a></li>
+          <li class="list-item">
+            <a href="./login.html" class="adress-data">Увійти</a>
+          </li>
+          <li class="list-item">
+            <a href="./register.html" class="adress-data">Зареєструватися</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+    <div class="container">
+      <div class="body">
+        <form id="reservationForm">
+          <h2>Забронювати столик</h2>
+          <input type="email" id="userEmail" placeholder="Ваш email" required />
+          <input type="datetime-local" id="reservationDate" required />
+          <input
+            type="number"
+            id="numPeople"
+            placeholder="Кількість людей"
+            required
+          />
+          <button type="submit">Забронювати</button>
+          <p id="reservationResult"></p>
+        </form>
+      </div>
+    </div>
+    <script>
+      document
+        .getElementById("reservationForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const userEmail = document.getElementById("userEmail").value;
+          const reservationDate =
+            document.getElementById("reservationDate").value;
+          const numPeople = document.getElementById("numPeople").value;
+
+          try {
+            const response = await fetch("/api/reservation/add", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ userEmail, reservationDate, numPeople }),
+            });
+
+            const data = await response.json();
+            const resultElement = document.getElementById("reservationResult");
+
+            if (!response.ok) {
+              resultElement.style.color = "black";
+              resultElement.textContent = data.message || "Помилка!";
+            } else {
+              resultElement.style.color = "black";
+              resultElement.textContent = "Бронювання успішне!";
+            }
+          } catch (error) {
+            document.getElementById("reservationResult").textContent =
+              "Помилка з'єднання із сервером.";
+          }
+        });
+    </script>
+  </body>
+</html>
